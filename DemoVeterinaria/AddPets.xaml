@@ -1,0 +1,26 @@
+﻿<Window x:Class="DemoVeterinaria.AddPets"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DemoVeterinaria"
+        mc:Ignorable="d"
+        Title="AddPets" Height="280" Width="400">
+    <StackPanel Width="300" Background="#C7CEEA">
+        <TextBlock Text="Питомец: " />
+        <TextBox Text="{Binding Photo}" />
+        <TextBlock Text="Вид питомца: " />
+        <TextBox Text="{Binding Species}" />
+        <TextBlock Text="Имя питомца: " />
+        <TextBox Text="{Binding PetsName}" />
+        <TextBlock Text="Дата рождения: " />
+        <TextBox Text="{Binding Data}" />
+        <TextBlock Text="Порода: " />
+        <TextBox Text="{Binding Poroda}" />
+
+
+        <Button Content="Сохранить" Click="Save_Click" Margin="7" Width="100"/>
+        <Button Content="Назад" Click="Back_Click" Margin="3" Width="100"/>
+
+    </StackPanel>
+</Window>

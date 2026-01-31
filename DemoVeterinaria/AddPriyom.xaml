@@ -1,0 +1,29 @@
+﻿<Window x:Class="DemoVeterinaria.AddPriyom"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DemoVeterinaria"
+        mc:Ignorable="d"
+        Title="AddPriyom" Height="250" Width="400">
+    <StackPanel Width="300" Background="#C7CEEA">
+        <TextBlock Text="Дата приёма: " />
+        <TextBox Text="{Binding DataPriyom}" />
+        <TextBlock Text="Имя питомца: " />
+        <ComboBox x:Name="ListPets" 
+      DisplayMemberPath="PetsName"
+      SelectedValuePath="PetsId"
+      SelectedValue="{Binding PetsId}"/>
+        <TextBlock Text="Название услуги: " />
+        <ComboBox x:Name="LisServices" 
+    DisplayMemberPath="ServicesName"
+    SelectedValuePath="ServicesId"
+    SelectedValue="{Binding ServicesId}"/>
+        <TextBlock Text="Цель приёма: " />
+        <TextBox Text="{Binding Target}" />
+
+        <Button Content="Сохранить" Click="Save_Click"/>
+        <Button Content="Назад" Click="Back_Click"/>
+
+    </StackPanel>
+</Window>

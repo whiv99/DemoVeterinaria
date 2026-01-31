@@ -1,0 +1,60 @@
+﻿<Window x:Class="DemoVeterinaria.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:DemoVeterinaria"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="800">
+    <StackPanel>
+        <StackPanel HorizontalAlignment="Left" Orientation="Horizontal">
+            <TextBlock Text="Ветклиника Лапа Мяу" Margin="10" FontSize="42" FontWeight="Black" Foreground="#6B69D6"/>
+            <TextBlock x:Name="txtUser" FontSize="14"/>
+        </StackPanel>
+        <ScrollViewer Height="350">
+            <ItemsControl x:Name="ListPets" Width="750">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+
+                        <StackPanel Orientation="Horizontal" Margin="5" MouseDown="StackPanel_MouseDown">
+                            <StackPanel Background="#FF8894">
+                                <Image Source="{Binding Photo}" Width="230" Height="200" Margin="5"/>
+                            </StackPanel>
+                            <StackPanel Width="320" Margin="3" Background="#F7DFF6">
+                                <TextBlock Text="{Binding Species}" FontSize="15" FontWeight="Bold" />
+                                <TextBlock Text="{Binding PetsName, StringFormat=Имя питомца: {0} }" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding Data, StringFormat=Дата рождения: {0}}" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            </StackPanel>
+                            <StackPanel Width="160" Height="200"  Background="#C387C2" Margin="3">
+                                <TextBlock Text="Порода" FontSize="30" TextAlignment="Center" />
+                                <TextBlock Text="{Binding Poroda}" FontSize="18" TextAlignment="Center" FontWeight="Black"/>
+                            </StackPanel>
+
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <StackPanel x:Name="NoClient">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="Поиск" Margin="10"/>
+            <TextBox x:Name="txtSearch" Width="200" Margin="10" TextChanged="txtSearch_TextChanged"/>
+            <TextBlock Text="Сортировка по возрасту:" Margin="10"/>
+            <Button Content="По возрастанию" Margin="10" Click="Vozrastanie_Click"/>
+            <Button Content="По убыванию" Margin="10" Click="Ubvanie_Click" />
+        </StackPanel>
+            <StackPanel Orientation="Horizontal" Background="#C387C2">
+                <TextBlock Text="Фильтрация по разновидностям животных " Margin="10"/>
+                <ComboBox Name="ListSpecies" Margin="10" SelectionChanged="ListSpecies_SelectionChanged"/>
+
+            </StackPanel>
+            <StackPanel Margin="20" Orientation="Horizontal">
+                <Button x:Name="NoManager" Content="Добавить питомца" Width="200" Margin="5" Click="AddPets_Click"/>
+            <Button Content="Приёмы"  Width="200" Margin="5" Click="Piyom_Click"/>
+            <Button Content="Назад" Width="200" Margin="5" Click="Back_Click"/>
+
+
+        </StackPanel>
+    </StackPanel>
+    </StackPanel>
+</Window>
